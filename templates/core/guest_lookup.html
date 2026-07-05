@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Tra cứu Khách hàng</h2>
+    <form method="GET" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Tìm theo tên, username, SĐT..." value="{{ query }}">
+            <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+        </div>
+    </form>
+    
+    {% if guests is not None %}
+        <h4>Kết quả tìm kiếm</h4>
+        {% if guests %}
+            <div class="list-group mt-3">
+                {% for guest in guests %}
+                <div class="list-group-item list-group-item-action flex-column align-items-start">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">{{ guest.first_name }} {{ guest.last_name }} (@{{ guest.username }})</h5>
+                        <small>SĐT: {{ guest.phone_number }}</small>
+                    </div>
+                    <p class="mb-1">Địa chỉ: {{ guest.address }}</p>
+                    <small>
+                        Lịch sử đặt phòng:
+                        <ul>
+                            {% for b in guest.bookings.all %}
+                                <li>Phòng {{ b.room.code }} ({{ b.check_in_date }} đến {{ b.check_out_date }}) - Trạng thái: {{ b.get_status_display }}</li>
+                            {% empty %}
+                                <li>Chưa có lịch sử.</li>
+                            {% endfor %}
+                        </ul>
+                    </small>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Không tìm thấy khách hàng nào.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

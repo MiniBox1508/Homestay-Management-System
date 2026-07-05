@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2>Thanh toán qua VNPay (Demo)</h2>
+    <div class="card mx-auto mt-4" style="max-width: 400px;">
+        <div class="card-body">
+            <h5 class="card-title">Hóa đơn thanh toán cọc</h5>
+            <p class="card-text">
+                Khách hàng: {{ booking.guest.username }}<br>
+                Phòng: {{ booking.room.code }}<br>
+                Tổng tiền phòng: {{ booking.total_room_price }} VNĐ<br>
+                <strong>Tiền cọc cần thanh toán: {{ booking.deposit_amount }} VNĐ</strong>
+            </p>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary w-100">Xác nhận thanh toán (Mô phỏng VNPay)</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

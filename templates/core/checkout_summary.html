@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Thanh toán Check-out</h2>
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Phòng {{ booking.room.code }} - Khách: {{ booking.guest.username }}</h5>
+            <hr>
+            <table class="table">
+                <tr>
+                    <td>Tổng tiền phòng:</td>
+                    <td class="text-end">{{ booking.total_room_price }} VNĐ</td>
+                </tr>
+                <tr>
+                    <td>Tổng phí dịch vụ bổ sung:</td>
+                    <td class="text-end">{{ services_cost }} VNĐ</td>
+                </tr>
+                <tr>
+                    <th>Tổng cộng:</th>
+                    <th class="text-end">{{ total_cost }} VNĐ</th>
+                </tr>
+                <tr class="text-success">
+                    <td>Đã đặt cọc:</td>
+                    <td class="text-end">- {{ deposit_amount }} VNĐ</td>
+                </tr>
+                <tr class="text-danger">
+                    <th>Số tiền cần thanh toán:</th>
+                    <th class="text-end">{{ remaining_balance }} VNĐ</th>
+                </tr>
+            </table>
+            
+            <form method="POST" class="mt-4 text-end">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Xác nhận thanh toán & Trả phòng</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

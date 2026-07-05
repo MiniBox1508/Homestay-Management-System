@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Xác nhận huỷ phòng</h2>
+    <div class="card mt-4" style="max-width: 600px;">
+        <div class="card-body">
+            <h5 class="card-title">Phòng {{ booking.room.code }} - Check-in: {{ booking.check_in_date }}</h5>
+            <p class="card-text text-danger">
+                <strong>Lưu ý quan trọng:</strong><br>
+                - Nếu huỷ trước 24h so với ngày check-in, bạn sẽ được hoàn 100% tiền cọc ({{ booking.deposit_amount }} VNĐ).<br>
+                - Nếu huỷ dưới 24h, bạn sẽ mất tiền cọc.
+            </p>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Tôi chắc chắn muốn huỷ</button>
+                <a href="{% url 'index' %}" class="btn btn-secondary">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

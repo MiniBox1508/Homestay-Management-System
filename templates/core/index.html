@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero text-center mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Trải nghiệm Homestay tuyệt vời</h1>
+        <p class="lead">Hệ thống đặt phòng và quản lý tự động nhanh chóng, tiện lợi.</p>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="mb-4">Phòng đang trống</h2>
+    <div class="row">
+        {% for room in rooms %}
+        <div class="col-md-4 mb-4">
+            <div class="card card-room h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ room.code }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ room.room_type.name }}</h6>
+                    <p class="card-text">
+                        Sức chứa: {{ room.capacity }} người<br>
+                        Giá/đêm: {{ room.price_per_night }} VNĐ
+                    </p>
+                    <a href="{% url 'book_room' room.id %}" class="btn btn-primary">Đặt ngay</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p>Hiện không có phòng trống.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

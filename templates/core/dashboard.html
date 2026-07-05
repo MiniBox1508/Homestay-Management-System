@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Dashboard Quản lý & Lễ tân</h2>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card bg-info text-white mb-4">
+                <div class="card-header">Check-in Hôm Nay</div>
+                <div class="card-body">
+                    {% for b in arrivals %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                        <span>{{ b.guest.username }} - P.{{ b.room.code }}</span>
+                        <a href="{% url 'process_checkin' b.id %}" class="btn btn-sm btn-light">Check-in</a>
+                    </div>
+                    {% empty %}
+                    <p class="mb-0">Không có khách check-in.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-warning text-dark mb-4">
+                <div class="card-header">Check-out Hôm Nay</div>
+                <div class="card-body">
+                    {% for b in departures %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                        <span>{{ b.guest.username }} - P.{{ b.room.code }}</span>
+                        <a href="{% url 'process_checkout' b.id %}" class="btn btn-sm btn-light">Check-out</a>
+                    </div>
+                    {% empty %}
+                    <p class="mb-0">Không có khách check-out.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-danger text-white mb-4">
+                <div class="card-header">Phòng cần dọn dẹp</div>
+                <div class="card-body">
+                    {% for r in cleaning_rooms %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                        <span>Phòng {{ r.code }}</span>
+                        <span class="badge bg-light text-dark">Chờ dọn</span>
+                    </div>
+                    {% empty %}
+                    <p class="mb-0">Không có phòng cần dọn.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
